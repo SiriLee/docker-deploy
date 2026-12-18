@@ -1,0 +1,17 @@
+services:
+  app:
+    image: <REGISTRY>/<IMAGE>:<PINNED_TAG>
+    restart: unless-stopped
+    env_file:
+      - /srv/<SERVICE>/.env
+    ports:
+      - "127.0.0.1:<HOST_PORT>:<CONTAINER_PORT>"
+      # 需要局域网访问时改为：
+      # - "<LAN_IP>:<HOST_PORT>:<CONTAINER_PORT>"
+    volumes:
+      - /srv/<SERVICE>/data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

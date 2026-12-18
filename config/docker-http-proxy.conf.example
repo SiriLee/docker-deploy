@@ -1,0 +1,4 @@
+[Service]
+Environment="HTTP_PROXY=http://127.0.0.1:<PROXY_PORT>"
+Environment="HTTPS_PROXY=http://127.0.0.1:<PROXY_PORT>"
+Environment="NO_PROXY=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,100.64.0.0/10,.local,.home.arpa,<DIRECT_REGISTRY_HOSTS>"
